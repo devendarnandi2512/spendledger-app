@@ -1,0 +1,8 @@
+# Files that change how agents are instructed, or how CI and permissions work, need the owner's review.
+*                @devendarnandi2512
+/.github/        @devendarnandi2512
+/CODEOWNERS      @devendarnandi2512
+/CLAUDE.md       @devendarnandi2512
+/.claude/        @devendarnandi2512
+/.mcp.json       @devendarnandi2512
+/sdlc.json       @devendarnandi2512
