@@ -1,229 +1,119 @@
 <p align="center">
-<img src="assets/spendledger-logo.png" alt="SpendLedger Logo" width="160" /><br>
+  <img src="assets/spendledger-logo.png" alt="SpendLedger Logo" width="140" />
 </p>
 
 <h1 align="center">SpendLedger</h1>
 
 <p align="center">
-<b>SpendLedger</b> is a lightweight, containerized expense tracker featuring an intuitive UI, monthly pie-chart visualizations, and cashflow monitoring.
+  <b>SpendLedger</b> is a clean, lightweight, and modern expense & cashflow tracker built with <b>Python (FastAPI)</b> and a responsive web interface.
 </p>
 
-<br>
+---
 
-# Why Create This?
+## Overview
 
-There are a ton of amazing projects for expense tracking across GitHub ([Actual](https://github.com/actualbudget/actual), [Firefly III](https://github.com/firefly-iii/firefly-iii), etc.). They're all incredible! I just don't find them *fast* and *simple*. They offer too many features I never use (like accounts or complex budgeting). *Don't get me wrong!* They're amazing when complexity is needed, but I wanted something ***dead simple*** that gives me a quick monthly look at my expenses. NOTHING else!
+SpendLedger focuses on speed and simplicity. Rather than overwhelming you with complex multi-account bookkeeping, double-entry ledgers, or tedious budget configurations, SpendLedger gives you an effortless, immediate overview of your monthly cashflow, spending breakdown, and recurring commitments.
 
-So, I created this project and I use it in my home lab for expenses. The primary intention is to track spending across your categories in a simplistic manner. No complications, searching, budgeting. This is *not* a budgeting app; it's for tracking.
+It is designed to run self-hosted on your home lab or easily deployed to container platforms like Render, Docker, or Kubernetes.
 
-# Features
+---
 
-### Core Functionality
+## Features
 
-- Quick expense/income add (only date, amount, and category are required)
-- Single-user focused (mainly for a home lab deployment)
-- Recurring transactions for both income and expenses
-- Custom categories, currency symbols, and start date via app settings
-- Optional tags for further classification
-- Beautiful interface with both light and dark themes
-- Self-contained binary and container image to ensure no internet interaction
-- Multi-architecture Docker container with support for persistent storage
-- PWA support for using the app on smartphone
+### ?? Clean Visualizations & Insights
+- **Monthly Spending Breakdown**: Interactive pie chart categorizing your expenses. Exclude specific categories (such as Rent) with a single click to see discretionary spending clearly.
+- **Cashflow Tracker**: Live summary indicators showing Total Income, Total Expenses, and Net Balance (color-coded for gain/loss).
+- **Tabular History**: Chronological table view of all past transactions with quick search, filtering, and delete actions.
 
-### Visualization
+### ?? Core Management
+- **Quick Logging**: Add expenses and income quickly—only date, category, and amount are required.
+- **Recurring Transactions**: Automatically log repeated monthly expenses or income with customizable occurrence limits and start dates.
+- **Customizable Categories & Currencies**: Add, remove, and reorder categories. Configure your preferred currency symbol and formatting.
+- **Flexible Billing Cycles**: Customize your starting cycle date (e.g., track spending from the 5th to the 4th instead of calendar month).
+- **Import & Export**: Export your complete transaction history to standard CSV, or import CSV files from other tools easily.
+- **Mobile & Desktop PWA**: Progressive Web App (PWA) support with responsive light and dark themes matching your system preferences.
 
-1. Main dashboard - category breakdown (pie chart) and cashflow indicator
-    - Click on a category to exclude it from the pie chart; click again to add it back
-    - Visualize the month's breakdown without considering some categories like Rent
-    - Cashflow shows total income, total expenses, and balance (red or green based on +ve or -ve)
-2. Table view for detailed expense listing
-    - View monthly or all expenses chronologically and delete them (hold shift to skip confirm)
-    - Use the browser to search for a name or tags if needed
-    - Tags show up if at least one transaction uses it; 
-3. Settings page for configurations and additional features
-    - Reorder, add, or remove custom categories
-    - Select a custom currency symbol and a custom start date
-    - Exporting data as CSV and import CSV from virtually anywhere
+---
 
-### Progressive Web App (PWA)
+## Tech Stack
 
-The front end of SpendLedger can be installed as a Progressive Web App on desktop and mobile devices (i.e., the back end still needs to be self-hosted). To install:
+- **Backend**: Python 3.11, FastAPI, Uvicorn, Pydantic
+- **Frontend**: Clean HTML5, Modern CSS, Vanilla JS, Chart.js, FontAwesome
+- **Data Persistence**: JSON document store (default) or PostgreSQL
+- **Containerization**: Docker / Podman (rootless-compatible)
 
-- Desktop: Click the install icon in your browser's address bar
-- iOS: Use Safari's "Add to Home Screen" option in the share menu
-- Android: Use Chrome's "Install" option in the menu
+---
 
-# Screenshots
+## Quickstart
 
-Dashboard Showcase:
-
-| | Desktop View | Mobile View |
-| --- | --- | --- |
-| Dark | <img src="/assets/ddark-main.png" alt="Dashboard Dark" /> | <img src="/assets/mdark-main.png" alt="Mobile Dashboard Dark" /> |
-| Light | <img src="/assets/dlight-main.png" alt="Dashboard Light" /> | <img src="/assets/mlight-main.png" alt="Mobile Dashboard Light" /> |
-
-<details>
-<summary>Expand this to see screenshots of other pages</summary>
-
-| | Desktop View | Mobile View |
-| --- | --- | --- |
-| Table Dark | <img src="/assets/ddark-table.png" alt="Dashboard Dark" /> | <img src="/assets/mdark-table.png" alt="Mobile Dashboard Dark" /> |
-| Table Light | <img src="/assets/dlight-table.png" alt="Dashboard Light" /> | <img src="/assets/mlight-table.png" alt="Mobile Dashboard Light" /> |
-| Settings Dark | <img src="/assets/ddark-settings.png" alt="Table Dark" /> | <img src="/assets/mdark-settings.png" alt="Mobile Table Dark" /> |
-| Settings Light | <img src="/assets/dlight-settings.png" alt="Table Light" /> | <img src="/assets/mlight-settings.png" alt="Mobile Table Light" /> |
-
-</details>
-
-# Installation & Running with Podman
-
-You can run SpendLedger using Podman directly or via `podman-compose`.
-
-### Option 1: Using Podman CLI
-
-Build and run locally:
+### 1. Run with Docker / Podman
 
 ```bash
-# 1. Build container image
-podman build -t SpendLedger .
+# Build the container image
+docker build -t spendledger-app .
 
-# 2. Run container
-podman run --rm -d \
-  --name SpendLedger \
-  -p 8080:8080 \
-  -v SpendLedger-data:/app/data:Z \
-  SpendLedger
+# Run the container
+docker run -d --name spendledger -p 8080:8080 -v spendledger_data:/app/data spendledger-app
 ```
 
-*(Note: The `:Z` flag ensures SELinux permissions are properly assigned when running rootless Podman).*
+Access the application in your browser at [http://localhost:8080](http://localhost:8080).
 
-### Option 2: Using Podman Compose
-
-Run using the included `docker-compose.yml`:
+### 2. Run Directly with Python
 
 ```bash
-podman-compose up --build -d
+# Clone the repository
+git clone https://github.com/devendarnandi2512/spendledger-app.git
+cd spendledger-app
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Start the server
+uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
 ```
 
-To stop:
+---
 
-```bash
-podman-compose down
-```
+## Deployment to Render
 
-<details>
-<summary>Expand this to see additional execution options</summary>
+SpendLedger is pre-configured for one-click Docker deployment on **Render**:
 
-### Using the Binary or Building from Source
+1. Create a new **Web Service** on Render.
+2. Connect your GitHub repository: `spendledger-app`.
+3. Select **Docker** as the runtime.
+4. Render will automatically detect the container port and health check endpoint (`/healthz` and `HEAD /`).
+5. Click **Deploy Web Service**.
 
-Download the appropriate binary from the project releases. The binary automatically sets up a `data` directory in your CWD, and starts the app at `http://localhost:8080`.
+---
 
-To build the binary yourself:
+## Application Routes
 
-```bash
-git clone https://github.com/devendarnandi2512/spendledger-app.git && \
-cd SpendLedger && \
-pip install -r requirements.txt` and run `uvicorn app.main:app --port 8080
-```
+- **Dashboard**: `/`
+- **Table View**: `/table`
+- **Settings**: `/settings`
+- **Health Check**: `/healthz`
+- **Version**: `/version`
 
-### Kubernetes Deployment
+---
 
-This is a community-contributed Kubernetes spec. Treat it as a sample and review before deploying to your cluster. Read the [associated readme](./kubernetes/README.md) for more information.
+## Configuration & Environment Variables
 
-</details>
+SpendLedger works out-of-the-box with zero configuration using local JSON storage in `/app/data`.
 
-# Usage
+For advanced homelab deployments, you can configure the following environment variables:
 
-Once deployed, use the web interface to do everything. Access it through your browser:
+| Variable | Default | Description |
+|---|---|---|
+| `PORT` | `8080` | Port for the web server (Render automatically sets this to `10000`). |
+| `STORAGE_URL` | `/app/data` | Directory path where `config.json` and `expenses.json` are persisted. |
+| `STORAGE_TYPE` | `json` | Storage engine backend (`json` or `postgres`). |
 
-- Dashboard: `http://localhost:8080/`
-- Table View: `http://localhost:8080/table`
-- Settings: `http://localhost:8080/settings`
+---
 
-> [!NOTE]
-> This app does not include authentication, so deploy carefully. I don't want to add half-baked authentication, so use Authelia, or equivalent as needed. SpendLedger works well with a reverse proxy like Nginx Proxy Manager too and is intended for homelab use only.
+## CSV Data Import Format
 
-### Conventions
-
-Since writing the app, I've found a ton of ways applications handle expenses. Release v4.0 solidifies the conventions I will continue to maintain the app in.
-
-- Expenses are categorized by a -ve value, while income or reimbursement (designated by the `Report as gain` checkbox) are +ve
-- Expense dates are stored as UTC strings in RFC3339 format, however, the frontend hides the time value from the user; users are meant to select a date, and the current local time is automatically added to the given date
-- Future and recurring expenses extending into future dates are added immediately to the backend
-- The primary way to use SpendLedger is to quick review the month's stats via the pie chart - this allows users to make a mental note and soft decision of where to spend money, without the effort of maintaining a budget
-- Categories are meant to be used as a classification criteria - example, how much did I spend on food, groceries, and utilities, etc.
-- Tags are optional and are meant to assign features and characteristics to expenses.
-
-> [!NOTE]
-> While these conventions can change during the project's lifecycle, largely, the intention (stemming from the motivation to build SpendLedger) behind simple, manual, easy tracking will not change.
-
-### Configuration Options
-
-With the exception of [Data backends](#data-backends), all configuration of SpendLedger happens via the application UI. The list of all such options available via the settings page (`/settings` endpoint) is as follows:
-
-- Category Settings:
-- Currency Symbol:
-  - This is a frontend symbol configuration on what symbol to use to show amount values
-  - Each currency has its default behavior for using `,` or `.` as separators (and if it uses decimals or not)
-- Start Date:
-  - This is a custom day of the month from when the expenses will be displayed
-  - Example: setting it to 5 means, expenses for each month will be counted from 5th to next month's 4th
-- Recurring Transactions:
-  - A recurring transaction can be for an expense or an income (gain)
-  - Given a value for number of occurences and a start date, the app will add the transactions accordingly
-  - Recurring transactions will be listed at the bottom of the page and can be edited/removed (all or future only transactions)
-  - Recurring transactions allow similar options as normal expenses - category, tags, amount, name
-- Theme Settings: supports light and dark theme, with default behavior to adapt to system
-- Import/Export Data: covered under [Data Import/Export](#data-importexport)
-
-### Data Backends
-
-SpendLedger supports two data backends - JSON (default), and Postgres. Postgres was added with v4.0 of the app primarily for homelabbers to reuse their Postgres instances as needed for better backup compatibility.
-
-Ideally, you need not configure anything differently for the JSON backend. SpendLedger automatically creates the data directory and the `.json` files. You may, however, want to mount a specific volume to `/app/data` within the container for persistence.
-
-For configuring Postgres, use the following environment variables:
-
-| Variable | Sample Value | Details |
-| --- | --- | --- |
-| STORAGE_TYPE | postgres | defaults to `json`, hence JSON backend is default |
-| STORAGE_URL | "localhost:5432/SpendLedgerdb" | format - SERVER/DB - the sslmode value is set by the next variable |
-| STORAGE_SSL | require | can be one of `disable` (default), `verify-full`, `verify-ca`, or `require` |
-| STORAGE_USER | testuser | the user to authenticate with your Postgres instance |
-| STORAGE_PASS | testpassword | the password for the Postgres user |
-
-The app has been tested with SSL mode for Postgres set to disable for simplicity.
-
-> [!TIP]
-> The environment variables can be set for using `-e` in the command line or `environment` in a compose stack.
-
-> [!TIP]
-> A modular Storage layer makes it easy to add any storage backend the Storage interface in v4.0, making it easy to add any storage backend by simply implementing the interface.
-
-### Data Import/Export
-
-SpendLedger is meant to make things simple, and importing CSV abides by the same philosophy. SpendLedger will accept any CSV file as long as it contains the columns - `name`, `category`, `amount`, and `date`. This is case-insensitive so `name` or `Name` doesn't matter.
-
-> [!TIP]
-> This feature allows SpendLedger to use exported data from any tool as long as the required categories are present, making it insanely easy to shift from any provider.
-
-> [!WARNING]
-> The recommended format for the date is RFC3339. Additionally, SpendLedger can ingest several other time formats, including a short, human written date like `2012/8/14` (14th August 2012).
-> HOWEVER !!!
-> SpendLedger only ingests date in YYYY-MM-DD (this order). SpendLedger does NOT deal with MM/DD or DD/MM. Full 4 digit year comes first, followed by month, and lastly the date.
-
-> [!NOTE]
-> SpendLedger goes through every row in the imported data, and will intelligently fail on rows that have invalid or absent data. There is a 10 millisecond delay per record to reduce disk/db overhead, so please allow appropriate time for ingestion (eg. ~10 seconds for 1000 records).
-
-Data exported as CSV will include expense IDs, so when importing the same CSV file, IDs will be maintained and skipped appropriately.
-
-An `Import from SpendLedger v3.2-` will be present for v4.X to allow pulling in data from past releases.
-
-# Contributing
-
-Contributions are welcome; please ensure they align with the project's philosophy of maintaining simplicity by strictly using the current tech stack (Python / FastAPI for backend; HTML, CSS, JS for frontend). It is intended for home lab use, i.e., a self-hosted first approach (containerized use). Consider the following:
-
-- Additions should have sensible defaults without breaking foundations
-- Environment variables can be used for system configuration in container and binary
-- Found a typo or need to ask a question? Please open an issue instead of a PR
-- To add a new backend type (say SQL, NocoDB, etc.), a new file can be added in the backend that implements the Storage interface
-
+You can import transactions from your bank or existing tools using a standard CSV with the following headers:
+- `name` (Transaction description / note)
+- `category` (Matching or new category)
+- `amount` (Positive for gain/income, negative for expense)
+- `date` (`YYYY-MM-DD` format)
