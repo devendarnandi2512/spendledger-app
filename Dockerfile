@@ -7,9 +7,14 @@ ENV PYTHONUNBUFFERED=1 \
     STORAGE_URL=/app/data \
     PORT=8080
 
-# Install dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Install uv for fast, reliable package management
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+# Copy dependency specifications and lockfile
+COPY pyproject.toml uv.lock ./
+
+# Install dependencies into system environment using uv
+RUN uv pip install --system --no-cache -r pyproject.toml
 
 # Copy application and templates
 COPY app/ ./app/

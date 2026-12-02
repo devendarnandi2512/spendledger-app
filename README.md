@@ -58,18 +58,20 @@ docker run -d --name spendledger -p 8080:8080 -v spendledger_data:/app/data spen
 
 Access the application in your browser at [http://localhost:8080](http://localhost:8080).
 
-### 2. Run Directly with Python
+### 2. Run Directly with uv
+
+This project is managed with [uv](https://docs.astral.sh/uv/) for fast and deterministic dependency management.
 
 ```bash
 # Clone the repository
 git clone https://github.com/devendarnandi2512/spendledger-app.git
 cd spendledger-app
 
-# Install dependencies
-pip install -r requirements.txt
+# Sync dependencies with uv (creates virtual environment automatically)
+uv sync
 
-# Start the server
-uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
+# Start the server using uv run
+uv run uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
 ```
 
 ---
