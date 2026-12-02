@@ -1,0 +1,12 @@
+services:
+  expenseowl:
+    build: .
+    container_name: expenseowl
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - expenseowl-data:/app/data
+
+volumes:
+  expenseowl-data:
