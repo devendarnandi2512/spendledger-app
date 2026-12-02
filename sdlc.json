@@ -3,6 +3,7 @@
   "template": "golden-path/python-api",
   "project": "spendledger-app",
   "team": "payroll",
-  "tracker": "github",
-  "test_command": "uv run --no-project --with-requirements requirements.txt python -m unittest discover -s tests"
+  "tracker": "jira",
+  "test_command": "uv run --no-project --with-requirements requirements.txt python -m unittest discover -s tests",
+  "jira_project": "SPND"
 }
