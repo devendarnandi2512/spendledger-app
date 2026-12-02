@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="assets/spendledger-logo.png" alt="SpendLedger Logo" width="140" />
 </p>
 
@@ -20,12 +20,12 @@ It is designed to run self-hosted on your home lab or easily deployed to contain
 
 ## Features
 
-### ### Clean Visualizations & Insights
+### Clean Visualizations & Insights
 - **Monthly Spending Breakdown**: Interactive pie chart categorizing your expenses. Exclude specific categories (such as Rent) with a single click to see discretionary spending clearly.
 - **Cashflow Tracker**: Live summary indicators showing Total Income, Total Expenses, and Net Balance (color-coded for gain/loss).
 - **Tabular History**: Chronological table view of all past transactions with quick search, filtering, and delete actions.
 
-### ### Core Management
+### Core Management
 - **Quick Logging**: Add expenses and income quickly—only date, category, and amount are required.
 - **Recurring Transactions**: Automatically log repeated monthly expenses or income with customizable occurrence limits and start dates.
 - **Customizable Categories & Currencies**: Add, remove, and reorder categories. Configure your preferred currency symbol and formatting.
