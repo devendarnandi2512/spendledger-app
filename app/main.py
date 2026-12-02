@@ -18,6 +18,15 @@ TEMPLATES_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "intern
 
 app = FastAPI(title="SpendLedger", version="1.0.0")
 
+@app.get("/healthz")
+@app.head("/healthz")
+def healthz():
+    return {"status": "ok"}
+
+@app.head("/")
+def head_root():
+    return Response(status_code=200)
+
 # Version
 @app.get("/version", response_class=PlainTextResponse)
 def get_version():
@@ -220,3 +229,5 @@ if os.path.exists(pwa_dir):
 webfonts_dir = os.path.join(TEMPLATES_DIR, "webfonts")
 if os.path.exists(webfonts_dir):
     app.mount("/webfonts", StaticFiles(directory=webfonts_dir), name="webfonts")
+
+

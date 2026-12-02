@@ -4,7 +4,8 @@ WORKDIR /app
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    STORAGE_URL=/app/data
+    STORAGE_URL=/app/data \
+    PORT=8080
 
 # Install dependencies
 COPY requirements.txt .
@@ -18,6 +19,6 @@ COPY assets/ ./assets/
 # Data directory for persistent storage
 RUN mkdir -p /app/data
 
-EXPOSE 8080
+EXPOSE 8080 10000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}"]
